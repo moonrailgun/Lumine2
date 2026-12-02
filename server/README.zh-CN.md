@@ -7,6 +7,21 @@
 
 <a id="deployment"></a>
 
+<a id="windows-sm89"></a>
+
+### 本地适配版 · Windows 原生 RTX 4090
+
+在项目根目录打开 PowerShell。安装脚本使用 uv 创建标准 CPython 3.13 x64 环境，安装 CUDA 13.0 版 PyTorch、Windows 版 Triton 和匹配的 FlashAttention 2 预编译包，并在显卡上检查推理算子。
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\server\install.ps1
+powershell -ExecutionPolicy Bypass -File .\server\start.ps1 -ModelPath '.\models\Lumine2'
+```
+
+将模型路径替换为包含完整 Lumine2 权重的目录。服务默认监听本机 8000 端口。看到 Uvicorn 就绪提示后，按[客户端安装指南](../client/docs/INSTALL.zh-CN.md)启动游戏客户端，连接 `http://127.0.0.1:8000/v1/chat/completions`。RTX 4090 的实际游戏速度需要按具体游戏测量。
+
+### 上游部署方式
+
 **运行环境：** Linux / WSL2 · Python 3.13 · CUDA 13.0 / 13.3 · NVIDIA RTX 5090（SM120）/ H100（SM90），其他型号不保证可用。
 
 <details>

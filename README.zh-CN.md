@@ -60,6 +60,8 @@
 
 ## 快速开始
 
+本地适配版的 RTX 4090 可以使用 Windows 原生服务端。请参见[原生安装与启动说明](server/README.zh-CN.md#windows-sm89)。下文为上游的 WSL2 和独立 Linux 部署步骤。
+
 以单台 **RTX 5090 D v2 Windows 电脑**为例：游戏和 Client 在 Windows 原生运行，Server 通过 WSL2 使用 Linux 推理依赖。**首次安装一次，以后只需启动服务再用 Python 运行客户端。** 若使用独立 Linux GPU 服务器，则无需 WSL2（见[分机部署说明](#remote-server)）。
 
 <a id="prepare"></a>

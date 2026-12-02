@@ -16,7 +16,7 @@ from sash.kernels.mtp_temperature import temperatures_from_env as mtp_temperatur
 from pathlib import Path
 from safetensors.torch import load_file
 from fla.ops.gated_delta_rule import chunk_gated_delta_rule
-from causal_conv1d import causal_conv1d_fn
+from sash.kernels.causal_conv import causal_conv1d_fn
 from sash.kernels.arch_profile import get_arch_profile
 from sash.kernels.attention_backend import (
     ATTENTION_BACKEND,  # reported by the server's /health
@@ -223,6 +223,10 @@ def fp8_linear_tensor(x_fp8, scale_a, w_fp8, scale_s):
 _UNIT_SCALE = torch.ones(1, dtype=torch.float32, device=DEVICE)
 
 def _use_tens_f32_fp8(M: int, K: int, N: int) -> bool:
+    # Ada cuBLAS implements tensor scales only. Apply row/column scales in
+    # the existing FP32 epilogue even for short prefill and draft prefixes.
+    if _ARCH_PROFILE.capability == (8, 9):
+        return True
     return M >= 64 and not (K == 4096 and N == 10304)
 
 def _fp8_mm_raw(x2d, w_fp8):
